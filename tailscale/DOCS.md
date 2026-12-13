@@ -5,18 +5,7 @@
 > This is a **fork** of the [community app][community_app]!
 
 > ## Changes compared to the community app
-> - Release unreleased changes from community app
->   - Update tailscale/tailscale to v1.106.5
->   - Allow remote backend targets for Tailscale Services (([@arduoi](https://github.com/arduoi)))
->   - Allow DNS query forwarding toward exit nodes
->   - Handle IPv6-only tailnets
->   - Add IPv4->IPv6 DNS proxy for IPv6-only tailnets
->   - Properly handle S6 service readiness notifications
->   - Recalculate subnet protection on the reapply nm-dispatcher action also
->   - Recalculate forward to host on nm-dispatcher actions
->   - Log only warning for missing xt-owner filter in case of ingress proxy
 > - Release pending changes from community app
->   - Display error banner after non-fatal startup errors (misconfigured dns, exit node and services targets also)
 >   - Show timestamps in app logs by default
 >   - Use a 5s startup healthcheck interval
 > - Release unmerged changes from community app
