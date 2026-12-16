@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.1.0 (forked)
+
+- Merge released changes from community app
+  - Update tailscale/tailscale to v1.106.6
+
 ## 0.32.0.2 (forked)
 
 - Fix: use ipcalc for IPv6 address validation
