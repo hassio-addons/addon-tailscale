@@ -7,7 +7,7 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 # Setup base
 ARG BUILD_ARCH=amd64
-ARG TAILSCALE_VERSION="v1.106.6"
+ARG TAILSCALE_VERSION="v1.106.7"
 RUN \
     apk add --no-cache \
         bind-tools=9.20.30-r0 \
