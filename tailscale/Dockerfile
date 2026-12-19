@@ -12,7 +12,7 @@ RUN \
     apk add --no-cache \
         bind-tools=9.20.30-r1 \
         busctl=255.24-r2 \
-        coreutils=9.11-r0 \
+        coreutils=9.11-r3 \
         dnsmasq=2.92_p2-r0 \
         ethtool=7.0-r0 \
         ipcalc=1.0.3-r1 \
