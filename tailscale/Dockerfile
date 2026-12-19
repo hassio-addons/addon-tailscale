@@ -10,7 +10,7 @@ ARG BUILD_ARCH=amd64
 ARG TAILSCALE_VERSION="v1.106.6"
 RUN \
     apk add --no-cache \
-        bind-tools=9.20.30-r0 \
+        bind-tools=9.20.30-r1 \
         busctl=255.24-r0 \
         coreutils=9.11-r0 \
         dnsmasq=2.92_p2-r0 \
