@@ -14,7 +14,7 @@ RUN \
         busctl=255.24-r2 \
         coreutils=9.11-r3 \
         dnsmasq=2.93-r0 \
-        ethtool=7.0-r0 \
+        ethtool=7.2-r0 \
         ipcalc=1.2.0-r0 \
         iproute2=7.3.0-r0 \
         iptables=1.8.13-r0 \
