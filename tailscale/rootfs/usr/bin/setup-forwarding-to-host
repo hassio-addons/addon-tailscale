@@ -22,7 +22,7 @@ function get_forwardable_address() {
   fi
 
   # Skip link-local addresses (fe80::/10, 169.254.0.0/16), they can't be used as forwarding targets
-  if [[ "${address}" =~ ^[fF][eE][89aAbB][0-9a-fA-F]: || "${address}" =~ ^169\.254\. ]]; then
+  if [[ "${address}" =~ ^fe[89ab][0-9a-f]: ]] || [[ "${address:0:8}" == "169.254." ]]; then
     return 1
   fi
 
