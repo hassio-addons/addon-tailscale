@@ -225,8 +225,8 @@ case "${1-}-${2-}" in
     fi
 
     if bashio::var.has_value "${tailscale_address_ipv4}"; then
-      setup_forwarding "iptables" "A" "OUTPUT" "" "${tailscaled_gid}" "udp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "5553" "${MAGIC_DNS_IPV4}" "53" "${2}" "local"
-      setup_forwarding "iptables" "A" "OUTPUT" "" "${tailscaled_gid}" "tcp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "5553" "${MAGIC_DNS_IPV4}" "53" "${2}" "local"
+      setup_forwarding "iptables" "A" "OUTPUT" "" "" "udp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "5553" "${MAGIC_DNS_IPV4}" "53" "${2}" "local"
+      setup_forwarding "iptables" "A" "OUTPUT" "" "" "tcp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "5553" "${MAGIC_DNS_IPV4}" "53" "${2}" "local"
       setup_accepting "iptables" "udp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "sport"
       setup_accepting "iptables" "tcp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "sport"
       setup_forwarding "iptables" "A" "OUTPUT" "" "${tailscaled_gid}" "udp" "IPv4" "32" "${MAGIC_DNS_IPV4}" "53" "${tailscale_address_ipv4}" "${3}" "${2}" "local"
@@ -245,8 +245,8 @@ case "${1-}-${2-}" in
       s6-svc -Uwu /run/service/magicdns-ingress-ipv4-tcp-proxy
     fi
     if bashio::var.has_value "${tailscale_address_ipv6}"; then
-      setup_forwarding "ip6tables" "A" "OUTPUT" "" "${tailscaled_gid}" "udp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "5553" "[${MAGIC_DNS_IPV6}]" "53" "${2}" "local"
-      setup_forwarding "ip6tables" "A" "OUTPUT" "" "${tailscaled_gid}" "tcp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "5553" "[${MAGIC_DNS_IPV6}]" "53" "${2}" "local"
+      setup_forwarding "ip6tables" "A" "OUTPUT" "" "" "udp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "5553" "[${MAGIC_DNS_IPV6}]" "53" "${2}" "local"
+      setup_forwarding "ip6tables" "A" "OUTPUT" "" "" "tcp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "5553" "[${MAGIC_DNS_IPV6}]" "53" "${2}" "local"
       setup_accepting "ip6tables" "udp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "sport"
       setup_accepting "ip6tables" "tcp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "sport"
       setup_forwarding "ip6tables" "A" "OUTPUT" "" "${tailscaled_gid}" "udp" "IPv6" "128" "${MAGIC_DNS_IPV6}" "53" "[${tailscale_address_ipv6}]" "${3}" "${2}" "local"
