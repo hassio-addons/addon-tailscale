@@ -74,7 +74,7 @@ function setup_forwarding() {
   bashio::log.info \
     "Forwarding ${chain_name} tailnet connections directed to ${from_address} to the host's ${to_address} address (${ip_version})"
   if ${cmd} -t nat -S "${chain}" \
-    | grep -Eq "^-A ${chain} -d ${from_address}/${address_bits} -j DNAT --to-destination ${to_address}$"
+    | grep -qE "^-A ${chain} -d ${from_address}/${address_bits} -j DNAT --to-destination ${to_address}$"
   then
     bashio::log.notice "Forwarding for ${chain_name} connections is already set (${ip_version})"
   else

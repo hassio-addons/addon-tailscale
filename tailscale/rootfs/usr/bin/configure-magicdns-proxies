@@ -70,7 +70,7 @@ else
     add_tailnet=true
     for domain in $( \
       bashio::jq "${dns_status_json}" '.SplitDNSRoutes[]' \
-      | sed -e 's/\.$//')
+      | sed -E 's/\.$//')
     do
       black_white_list+=("${domain}")
       if [[ "${tailnet}" == *${domain} ]]; then

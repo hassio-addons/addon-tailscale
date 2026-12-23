@@ -150,7 +150,7 @@ bashio::log.info "Tailscale is running"
 if interface=$( \
   curl -sf --unix-socket /var/run/tailscale/tailscaled.sock http://local-tailscaled.sock/localapi/v0/check-udp-gro-forwarding \
   | jq -rc '.Warning' \
-  | sed -nr 's/^UDP GRO forwarding is suboptimally configured on (\S+),.*$/\1/p') \
+  | sed -nE 's/^UDP GRO forwarding is suboptimally configured on (\S+),.*$/\1/p') \
   && bashio::var.has_value "${interface}";
 then
   bashio::log.info "Enabling UDP GRO for forwarding on ${interface}"

@@ -18,7 +18,7 @@ function setup_clamping() {
   bashio::log.info "Clamping the MSS to the MTU for interface ${TAILSCALE_INTERFACE}," \
     "to support site-to-site networking better (${ip_version})"
   if ${cmd} -t mangle -S FORWARD \
-    | grep -Eq "^-A FORWARD -o tailscale\d ${CLAMPING_IPTABLES_OPTIONS}$"
+    | grep -qE "^-A FORWARD -o tailscale\d ${CLAMPING_IPTABLES_OPTIONS}$"
   then
     bashio::log.notice "Clamping is already set (${ip_version})"
   else

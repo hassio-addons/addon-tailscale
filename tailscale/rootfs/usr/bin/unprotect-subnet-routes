@@ -20,7 +20,7 @@ fi
 readarray -t routes < <( \
   { ip -4 rule list; ip -6 rule list; } \
   | { grep -E "^${PROTECTION_RULE_PRIORITY}:" || true ;} \
-  | sed -nr 's/^\d+:\s+from all to ([^\s]+) lookup main$/\1/p')
+  | sed -nE 's/^\d+:\s+from all to ([^\s]+) lookup main$/\1/p')
 
 if [[ "${1-}" == "test" ]]; then
   printf "%s" "${routes[@]/%/$'\n'}"

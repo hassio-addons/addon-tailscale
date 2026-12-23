@@ -25,7 +25,7 @@ function remove_forwarding() {
     for to_address in $( \
       ${cmd} -t nat -S "${chain}" \
       | { grep -E "^-A ${chain} -d ${from_address}/${address_bits} -j DNAT --to-destination \S+$" || true ;} \
-      | sed -nr 's/^.*?--to-destination\s(\S+)$/\1/p')
+      | sed -nE 's/^.*?--to-destination\s(\S+)$/\1/p')
     do
       if bashio::var.has_value "${test}"; then
         echo "${to_address}"
