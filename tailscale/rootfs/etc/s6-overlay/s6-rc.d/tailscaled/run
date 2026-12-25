@@ -54,7 +54,7 @@ if bashio::config.true 'log_suppression'; then
       bashio::log.notice \\\"Further Tailscale log messages are suppressed, set the app'"'"'s configuration option \\\\\\\"log_suppression\\\\\\\" to \\\\\\\"false\\\\\\\" to see further logs\\\" \" ")}'
 else
   awk_program='
-    {sub(/^[0-9]{4}\/[0-9]{2}\/[0-9]{2} [0-9:]+ /, ""); print}'
+    {sub(/^[0-9]{4}\/[0-9]{2}\/[0-9]{2} [0-9:]+ /, ""); print; fflush()}'
 fi
 awk_program="${awk_program//$'\n'/}"
 
