@@ -8,7 +8,6 @@ set -o pipefail
 shopt -s inherit_errexit
 
 readonly MAGIC_DNS_IPV4="100.100.100.100"
-readonly MAGIC_DNS_IPV6="fd7a:115c:a1e0::53"
 
 declare result
 
