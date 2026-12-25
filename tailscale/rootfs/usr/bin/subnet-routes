@@ -35,8 +35,7 @@ fi
 for address in "${addresses[@]}"; do
   if bashio::var.has_value "${address}"; then
     # Skip local link addresses
-    if [[ "${address:0:6}" == "fe80::" ]] || [[ "${address:0:8}" == "169.254." ]];
-    then
+    if [[ "${address}" =~ ^fe[89ab][0-9a-f]: ]] || [[ "${address:0:8}" == "169.254." ]]; then
       continue
     fi
 

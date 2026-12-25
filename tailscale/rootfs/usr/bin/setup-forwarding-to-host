@@ -21,6 +21,11 @@ function get_forwardable_address() {
     return 1
   fi
 
+  # Skip link-local addresses (fe80::/10, 169.254.0.0/16), they can't be used as forwarding targets
+  if [[ "${address}" =~ ^fe[89ab][0-9a-f]: ]] || [[ "${address:0:8}" == "169.254." ]]; then
+    return 1
+  fi
+
   # Check if forwarding for the address family is enabled
   if [[ "${address}" =~ .*:.* ]]; then
     if [[ $(</proc/sys/net/ipv6/conf/all/forwarding) -eq 0 ]]; then
@@ -69,13 +74,13 @@ function setup_forwarding() {
   bashio::log.info \
     "Forwarding ${chain_name} tailnet connections directed to ${from_address} to the host's ${to_address} address (${ip_version})"
   if ${cmd} -t nat -S "${chain}" \
-    | grep -Eq "^-A ${chain} -d ${from_address}/${address_bits} -j DNAT --to-destination ${to_address}$"
+    | grep -qE "^-A ${chain} -d ${from_address}/${address_bits} -j DNAT --to-destination ${to_address}$"
   then
     bashio::log.notice "Forwarding for ${chain_name} connections is already set (${ip_version})"
   else
     # Difference compared to Tailscale's docker image: using only -A append, less intrusive than -I insert
     if ! ${cmd} -t nat -A "${chain}" -d "${from_address}" -j DNAT --to-destination "${to_address}"; then
-      bashio::log.error "Setting up forwarding for ${chain_name} connections is unsuccessful (${ip_version})"
+      log-error-with-banner "Setting up forwarding for ${chain_name} connections is unsuccessful (${ip_version})"
     fi
   fi
 }
